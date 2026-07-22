@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCI ENGEDI CHURCH — You're welcome here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2430;
+    --paper:#F7F5F0;
+    --paper-dim:#EEEBE3;
+    --sage:#6B7A5E;
+    --sage-light:#8B9A7E;
+    --gold:#C9A961;
+    --grey:#8B8B85;
+    --line: rgba(27,36,48,0.12);
+    --line-light: rgba(247,245,240,0.16);
+    --radius: 2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:background 0.4s ease, padding 0.4s ease, border-color 0.4s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(247,245,240,0.92);
+    backdrop-filter:blur(8px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:1.15rem;
+    font-weight:600;
+    color:var(--paper);
+    transition:color 0.4s ease;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  nav.scrolled .logo{color:var(--ink);}
+  .logo .mark{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:0.88rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    color:var(--paper);
+    opacity:0.85;
+    transition:opacity 0.3s ease, color 0.4s ease;
+    position:relative;
+  }
+  nav.scrolled .nav-links a{color:var(--ink);}
+  .nav-links a:hover{opacity:1;}
+  .nav-links{}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.76rem;
+    border:1px solid var(--line-light);
+    padding:8px 16px;
+    border-radius:var(--radius);
+    transition:all 0.4s ease;
+  }
+  nav.scrolled .nav-cta{
+    border-color:var(--ink);
+  }
+  .nav-links a.nav-cta:hover{
+    background:var(--paper);
+    color:var(--ink) !important;
+  }
+  nav.scrolled .nav-links a.nav-cta:hover{
+    background:var(--ink);
+    color:var(--paper) !important;
+  }
+  .nav-toggle{display:none;}
+
+  /* ===== HERO ===== */
+  header.hero{
+    background:var(--ink);
+    color:var(--paper);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:120px 0 60px;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% 15%, rgba(107,122,94,0.28), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 85% 85%, rgba(201,169,97,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+  }
+  .hero-eyebrow{
+    color:var(--gold);
+    margin-bottom:22px;
+    opacity:0;
+    animation:riseIn 0.8s ease forwards 0.1s;
+  }
+  h1.hero-title{
+    font-size:clamp(2.6rem, 6.2vw, 5.4rem);
+    line-height:1.02;
+    max-width:820px;
+    font-weight:400;
+    opacity:0;
+    animation:riseIn 0.9s ease forwards 0.25s;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    color:var(--sage-light);
+  }
+  .hero-sub{
+    margin-top:26px;
+    font-size:1.08rem;
+    color:rgba(247,245,240,0.72);
+    max-width:480px;
+    font-weight:400;
+    opacity:0;
+    animation:riseIn 0.9s ease forwards 0.4s;
+  }
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* marquee reader-board */
+  .marquee{
+    margin-top:56px;
+    border-top:1px solid var(--line-light);
+    border-bottom:1px solid var(--line-light);
+    opacity:0;
+    animation:riseIn 0.9s ease forwards 0.55s;
+  }
+  .marquee-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding:20px 0;
+    border-bottom:1px solid var(--line-light);
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .marquee-row:last-child{border-bottom:none;}
+  .marquee-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(247,245,240,0.55);
+    min-width:170px;
+  }
+  .marquee-value{
+    font-family:'JetBrains Mono',monospace;
+    font-size:1.3rem;
+    letter-spacing:0.02em;
+    color:var(--paper);
+  }
+  .marquee-value span.sep{color:var(--gold); margin:0 10px;}
+
+  .hero-actions{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn 0.9s ease forwards 0.7s;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;
+    letter-spacing:0.03em;
+    padding:15px 26px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:all 0.25s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .btn-primary:hover{
+    background:var(--sage-light);
+    color:var(--paper);
+  }
+  .btn-ghost{
+    border-color:var(--line-light);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{
+    border-color:var(--paper);
+  }
+
+  /* ===== SECTION GENERAL ===== */
+  section{
+    padding:110px 0;
+  }
+  .section-head{
+    max-width:600px;
+    margin-bottom:56px;
+  }
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{
+    font-size:clamp(1.9rem,3.4vw,2.7rem);
+    font-weight:400;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--grey);
+    font-size:1.02rem;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ===== VISIT ===== */
+  .visit{background:var(--paper);}
+  .visit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .visit-card{
+    background:var(--paper);
+    padding:38px 32px;
+  }
+  .visit-card .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--sage);
+    margin-bottom:20px;
+    display:block;
+  }
+  .visit-card h3{
+    font-size:1.28rem;
+    font-weight:500;
+    margin-bottom:12px;
+  }
+  .visit-card p{
+    color:var(--grey);
+    font-size:0.95rem;
+  }
+
+  /* ===== TIMES (signature reader-board section) ===== */
+  .times{
+    background:var(--paper-dim);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .times-board{
+    border-top:1px solid var(--line);
+  }
+  .time-row{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    align-items:baseline;
+    gap:20px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .time-row .name{
+    font-family:'Fraunces',serif;
+    font-size:1.35rem;
+    font-weight:400;
+  }
+  .time-row .desc{
+    font-size:0.88rem;
+    color:var(--grey);
+    display:block;
+    margin-top:4px;
+    font-family:'Inter',sans-serif;
+  }
+  .time-row .clock{
+    font-family:'JetBrains Mono',monospace;
+    font-size:1.1rem;
+    color:var(--sage);
+    white-space:nowrap;
+  }
+  .time-row .day{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--grey);
+    white-space:nowrap;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:start;
+  }
+  .about-copy p{
+    font-size:1.05rem;
+    color:#3a4250;
+    margin-bottom:20px;
+  }
+  .about-copy p:first-child{
+    font-family:'Fraunces',serif;
+    font-size:1.5rem;
+    font-weight:400;
+    color:var(--ink);
+    line-height:1.4;
+  }
+  .beliefs{
+    display:flex;
+    flex-direction:column;
+  }
+  .belief{
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .belief:last-child{border-bottom:1px solid var(--line);}
+  .belief h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:8px;
+  }
+  .belief p{
+    font-size:0.95rem;
+    color:var(--grey);
+  }
+
+  /* ===== EVENTS ===== */
+  .events{background:var(--ink); color:var(--paper);}
+  .events .section-head p{color:rgba(247,245,240,0.6);}
+  .events .eyebrow{color:var(--gold);}
+  .event-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .event-row{
+    display:grid;
+    grid-template-columns:110px 1fr auto;
+    gap:28px;
+    align-items:center;
+    padding:26px 0;
+    border-top:1px solid var(--line-light);
+  }
+  .event-row:last-child{border-bottom:1px solid var(--line-light);}
+  .event-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.85rem;
+    color:var(--gold);
+  }
+  .event-row h4{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-size:1.2rem;
+  }
+  .event-row span.loc{
+    display:block;
+    font-size:0.86rem;
+    color:rgba(247,245,240,0.55);
+    margin-top:4px;
+  }
+  .event-arrow{
+    font-family:'JetBrains Mono',monospace;
+    color:rgba(247,245,240,0.4);
+    transition:transform 0.3s ease, color 0.3s ease;
+  }
+  .event-row:hover .event-arrow{
+    transform:translateX(6px);
+    color:var(--gold);
+  }
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer{
+    background:var(--paper);
+    padding:100px 0 40px;
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:70px;
+    padding-bottom:70px;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-info h2{
+    font-size:clamp(1.9rem,3.4vw,2.6rem);
+    font-weight:400;
+    max-width:420px;
+    margin-bottom:34px;
+  }
+  .info-row{
+    display:flex;
+    gap:18px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+    font-size:0.96rem;
+  }
+  .info-row:last-child{border-bottom:1px solid var(--line);}
+  .info-row .k{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sage);
+    min-width:110px;
+  }
+  .map-placeholder{
+    position:relative;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, var(--line) 27px, var(--line) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, var(--line) 27px, var(--line) 28px),
+      var(--paper-dim);
+    border:1px solid var(--line);
+    min-height:280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .map-placeholder .pin{
+    text-align:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;
+    color:var(--sage);
+  }
+  .map-placeholder .pin .dot{
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--sage);
+    margin:0 auto 12px;
+    box-shadow:0 0 0 6px rgba(107,122,94,0.18);
+  }
+
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:32px;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .footer-bottom .logo{color:var(--ink);}
+  .footer-links{
+    display:flex;
+    gap:26px;
+    font-size:0.85rem;
+    color:var(--grey);
+  }
+  .footer-links a:hover{color:var(--ink);}
+  .footer-note{
+    font-size:0.8rem;
+    color:var(--grey);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--sage);
+    outline-offset:3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .visit-grid{grid-template-columns:1fr;}
+    .about{grid-template-columns:1fr; gap:44px;}
+    .contact-grid{grid-template-columns:1fr; gap:44px;}
+    .nav-links{
+      position:fixed;
+      top:0; right:0;
+      height:100vh;
+      width:78%;
+      max-width:320px;
+      background:var(--ink);
+      flex-direction:column;
+      justify-content:center;
+      padding:0 40px;
+      transform:translateX(100%);
+      transition:transform 0.4s ease;
+      gap:28px;
+      z-index:99;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{color:var(--paper) !important;}
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:none;
+      color:var(--paper);
+      font-family:'JetBrains Mono',monospace;
+      font-size:0.85rem;
+      cursor:pointer;
+      z-index:101;
+      transition:color 0.4s ease;
+    }
+    nav.scrolled .nav-toggle{color:var(--ink);}
+    .marquee-row{flex-direction:column; align-items:flex-start; gap:6px;}
+    .time-row{grid-template-columns:1fr; gap:6px;}
+    .event-row{grid-template-columns:1fr; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo"><span class="mark"></span>CCI ENGEDI CHURCH</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#visit">Visit</a>
+      <a href="#times">Times</a>
+      <a href="#about">About</a>
+      <a href="#events">Community</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">MENU</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow hero-eyebrow">CCI ENGEDI CHURCH · Machakos</p>
+    <h1 class="hero-title">You're welcome<br>here, <em>as you are.</em></h1>
+    <p class="hero-sub">A small congregation in the middle of the city, gathering each week to worship, learn, and look out for one another.</p>
+
+    <div class="marquee">
+      <div class="marquee-row">
+        <span class="marquee-label">This Sunday</span>
+        <span class="marquee-value">9:00 <span class="sep">&amp;</span> 11:00 AM</span>
+      </div>
+      <div class="marquee-row">
+        <span class="marquee-label">Where</span>
+        <span class="marquee-value" style="font-size:1.05rem;">Machakos, Kwa Mwau</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#visit" class="btn btn-primary">Plan your visit</a>
+      <a href="#times" class="btn btn-ghost">See all service times →</a>
+    </div>
+  </div>
+</header>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Planning a visit</p>
+      <h2>Here's what to expect</h2>
+      <p>No stained-glass dress code, no need to know when to stand or sit — someone will show you.</p>
+    </div>
+    <div class="visit-grid reveal">
+      <div class="visit-card">
+        <span class="num">01</span>
+        <h3>Come as you are</h3>
+        <p>Jeans are fine. So is a suit. We care a lot less about what you're wearing than that you showed up.</p>
+      </div>
+      <div class="visit-card">
+        <span class="num">02</span>
+        <h3>Kids are welcome</h3>
+        <p>Nursery care for ages 0–3 and a kids' program for 4–10, both running during the 9:00 and 11:00 services.</p>
+      </div>
+      <div class="visit-card">
+        <span class="num">03</span>
+        <h3>Parking &amp; arrival</h3>
+        <p>Free lot behind the building on Elm Street. Greeters are at every door — just ask if you're lost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="times" id="times">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Weekly rhythm</p>
+      <h2>Service &amp; gathering times</h2>
+    </div>
+    <div class="times-board reveal">
+      <div class="time-row">
+        <div>
+          <span class="name">Sunday Worship</span>
+          <span class="desc">Music, teaching, and communion on the first Sunday of each month</span>
+        </div>
+        <span class="day">Sunday</span>
+        <span class="clock">9:00 &amp; 11:00 AM</span>
+      </div>
+      <div class="time-row">
+        <div>
+          <span class="name">Wednesday Bible Study</span>
+          <span class="desc">A slower, conversational look at that week's scripture</span>
+        </div>
+        <span class="day">Wednesday</span>
+        <span class="clock">7:00 PM</span>
+      </div>
+      <div class="time-row">
+        <div>
+          <span class="name">Youth Group</span>
+          <span class="desc">Grades 6–12, in the fellowship hall</span>
+        </div>
+        <span class="day">Friday</span>
+        <span class="clock">6:30 PM</span>
+      </div>
+      <div class="time-row">
+        <div>
+          <span class="name">Morning Prayer</span>
+          <span class="desc">A quiet 20 minutes to start the day, open to all</span>
+        </div>
+        <span class="day">Tue &amp; Thu</span>
+        <span class="clock">7:30 AM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-copy reveal">
+        <p>We're a small church that believes faith works best lived out loud, together — not figured out alone.</p>
+        <p>CCI ENGEDI CHURCH started twenty years ago as a handful of families meeting in a living room. We've grown since, but the size of the table hasn't changed: everyone still fits, and there's always room to add a chair.</p>
+        <p>We're part of the wider Christian tradition, rooted in scripture, and shaped as much by our questions as our answers.</p>
+      </div>
+      <div class="beliefs reveal">
+        <div class="belief">
+          <h4>What we believe</h4>
+          <p>The short version lives on our beliefs page. The long version is best had over coffee after a service.</p>
+        </div>
+        <div class="belief">
+          <h4>Who leads us</h4>
+          <p>A team of pastors and elders, elected by the congregation, meeting monthly and accountable to it.</p>
+        </div>
+        <div class="belief">
+          <h4>How we give</h4>
+          <p>Giving is never required to belong here. When people do, it goes toward our building, our staff, and our local outreach fund.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Community</p>
+      <h2>Coming up</h2>
+      <p>A few of the things happening around Union this month.</p>
+    </div>
+    <div class="event-list reveal">
+      <a href="#" class="event-row">
+        <span class="event-date">AUG 02</span>
+        <div>
+          <h4>Community Cookout</h4>
+          <span class="loc">Church lawn, after the 11:00 service</span>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+      <a href="#" class="event-row">
+        <span class="event-date">AUG 09</span>
+        <div>
+          <h4>New Here? Lunch</h4>
+          <span class="loc">Fellowship hall, 12:30 PM — meet the pastors</span>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+      <a href="#" class="event-row">
+        <span class="event-date">AUG 16</span>
+        <div>
+          <h4>Food Pantry Volunteer Morning</h4>
+          <span class="loc">Off-site, 9:00 AM — sign up at the welcome desk</span>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+      <a href="#" class="event-row">
+        <span class="event-date">AUG 23</span>
+        <div>
+          <h4>Baptism Sunday</h4>
+          <span class="loc">Both services — reach out if you'd like to take part</span>
+        </div>
+        <span class="event-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p class="eyebrow" style="margin-bottom:14px;">Get in touch</p>
+        <h2>Questions before Sunday? We'd genuinely love to hear from you.</h2>
+        <div class="info-row">
+          <span class="k">Address</span>
+          <span>Machakos, Kwa Mwau</span>
+        </div>
+        <div class="info-row">
+          <span class="k">Phone</span>
+          <span>0702 450 644</span>
+        </div>
+        <div class="info-row">
+          <span class="k">Email</span>
+          <span>danofficial995@gmail.com</span>
+        </div>
+        <div class="info-row">
+          <span class="k">Office hours</span>
+          <span>Mon–Fri, 9:00 AM – 4:00 PM</span>
+        </div>
+      </div>
+      <div class="map-placeholder reveal">
+        <div class="pin">
+          <span class="dot"></span>
+          Machakos<br>Kwa Mwau
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="#" class="logo"><span class="mark"></span>CCI ENGEDI CHURCH</a>
+      <div class="footer-links">
+        <a href="#visit">Visit</a>
+        <a href="#times">Times</a>
+        <a href="#about">About</a>
+        <a href="#events">Community</a>
+      </div>
+      <span class="footer-note">© 2026 CCI ENGEDI CHURCH — placeholder content, ready to edit</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    navToggle.textContent = navLinks.classList.contains('open') ? 'CLOSE' : 'MENU';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.textContent = 'MENU';
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
